@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050907">
+<title>HiddenTrail VPN</title>
+<style>
+:root{color-scheme:dark;--bg:#050907;--panel:#101d18;--panel2:#14251e;--line:#20372d;--mint:#50e0b5;--mint2:#27bd94;--muted:#91aaa0;--white:#f4faf7;--red:#ff6e79;--yellow:#f4c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12372a 0,transparent 48%),var(--bg);color:var(--white);font-family:Roboto,"Google Sans",Arial,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;border:0;cursor:pointer}.app{width:min(100%,520px);min-height:100vh;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 22px}.brand{font-size:35px;font-weight:850;letter-spacing:-1.8px;color:var(--mint)}.tag{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:1px}.icon-btn{width:42px;height:42px;border-radius:15px;background:#12221b;border:1px solid var(--line);display:grid;place-items:center;font-size:19px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--muted);font-weight:800}.hero{background:linear-gradient(145deg,#14271f,#0c1712);border:1px solid #1d382c;border-radius:25px;padding:20px;margin-top:5px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#38d9a51a;right:-80px;top:-95px;filter:blur(4px)}
+.statusline{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#72867c;box-shadow:0 0 0 5px #72867c20}.dot.on{background:var(--mint);box-shadow:0 0 0 5px #50e0b522}.status{font-size:13px;color:var(--muted);font-weight:700}.status-title{font-size:31px;font-weight:850;letter-spacing:-1px;margin:17px 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5;max-width:290px}.connect-wrap{display:flex;justify-content:center;padding:24px 0 20px}.power{width:174px;height:174px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d3b30,#0c1712 68%);border:1px solid #2a5140;box-shadow:0 0 0 9px #50e0b50a,0 0 45px #37d6a51a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.25s}.power:active{transform:scale(.96)}.power svg{width:43px;height:43px;stroke:var(--mint);stroke-width:2;fill:none}.power span{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--mint)}.power.connected{background:radial-gradient(circle at 50% 40%,#1e6048,#0c1712 70%);box-shadow:0 0 0 9px #50e0b512,0 0 55px #37d6a544}
+.primary{width:100%;padding:16px;border-radius:16px;background:linear-gradient(100deg,var(--mint),#35cfa5);color:#062016;font-weight:850;font-size:15px;box-shadow:0 9px 28px #2bd5a51c}.primary:active{transform:scale(.985)}.secondary{background:#14251e;border:1px solid var(--line);color:var(--mint);padding:12px 14px;border-radius:13px;font-weight:750}
+.section{margin-top:27px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-title{font-size:17px;font-weight:850;letter-spacing:.3px}.link{font-size:12px;color:var(--mint);background:none;font-weight:750}
+.server{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:9px}.flag{width:43px;height:43px;border-radius:13px;background:#1d3028;display:grid;place-items:center;font-size:23px}.server-info{flex:1;min-width:0}.server-name{font-weight:800;font-size:14px}.server-meta{font-size:11px;color:var(--muted);margin-top:5px}.ping{font-size:12px;font-weight:800;color:var(--mint);text-align:right}.ping small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.badge{display:inline-flex;padding:4px 7px;border-radius:7px;background:#1a3b2e;color:var(--mint);font-size:9px;font-weight:800;margin-left:5px;vertical-align:1px}
+.chips{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:#0d1712;color:var(--muted);padding:9px 13px;font-size:11px;font-weight:750}.chip.active{background:#16382b;border-color:#327b5e;color:var(--mint)}
+.source-box{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.source-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.source-row+.source-row{border-top:1px solid #20352b}.source-name{font-size:13px;font-weight:750}.source-age{font-size:11px;color:var(--muted)}.source-state{font-size:10px;color:var(--mint);font-weight:800}
+.bottom{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#08100ceF;backdrop-filter:blur(20px);border-top:1px solid #1a2c23;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nav{background:none;color:#71877c;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;font-weight:750;padding:5px}.nav b{font-size:20px;font-weight:400}.nav.active{color:var(--mint)}
+.page{display:none}.page.active{display:block}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.modal-back{position:fixed;inset:0;background:#000a;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal-back.show{display:flex}.modal{width:min(100%,520px);background:#101b15;border:1px solid var(--line);border-radius:25px 25px 0 0;padding:22px 18px calc(25px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.field{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#07100b;color:var(--white);outline:none;margin:8px 0}.setting{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.toggle{width:45px;height:26px;border-radius:20px;background:#34443b;padding:3px}.toggle:after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#dce9e1;transition:.2s}.toggle.on{background:var(--mint2)}.toggle.on:after{transform:translateX(19px);background:#052116}
+.toast{position:fixed;z-index:20;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1b3026;border:1px solid #35634d;border-radius:12px;padding:12px 16px;font-size:12px;transition:.25s;white-space:nowrap;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-height:850px){.app{padding-top:env(safe-area-inset-top)}.section{margin-top:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">HiddenTrail</div><div class="tag">VPN · SMART SERVER SELECTION</div></div><button class="icon-btn" id="settingsBtn" aria-label="Настройки">⚙</button></header>
+<main id="homePage" class="page active">
+<section class="hero"><div class="statusline"><i class="dot" id="statusDot"></i><span class="status" id="statusLabel">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</span></div><div class="status-title" id="statusTitle">Отключено</div><div class="sub" id="statusSub">Выберите сервер или запустите автоматический поиск лучшего соединения.</div></section>
+<div class="connect-wrap"><button class="power" id="powerBtn"><svg viewBox="0 0 48 48"><path d="M24 5v19M12 12a19 19 0 1 0 24 0"/></svg><span id="powerText">CONNECT</span></button></div>
+<button class="primary" id="scanBtn">⌕ &nbsp; Найти лучшие серверы</button>
+<section class="section"><div class="section-head"><div class="section-title">ЛУЧШИЙ СЕРВЕР</div><button class="link" id="allServersBtn">Все серверы →</button></div><div class="server" id="bestServer"><div class="flag">🇳🇱</div><div class="server-info"><div class="server-name">Нидерланды <span class="badge">РЕКОМЕНДУЕМ</span></div><div class="server-meta">Amsterdam · VLESS Reality</div></div><div class="ping">24 ms<small>Пинг</small></div></div></section>
+<section class="section"><div class="section-head"><div class="section-title">ИСТОЧНИКИ</div><button class="link" id="sourceSettings">Настроить</button></div><div class="source-box"><div class="source-row"><span class="source-name">Top 100</span><span class="source-state">ГОТОВ</span></div><div class="source-row"><span class="source-name">Проверенные</span><span class="source-age">До 20 конфигураций</span></div><div class="source-row"><span class="source-name">Быстрые</span><span class="source-age">До 20 конфигураций</span></div><div class="source-row"><span class="source-name">Максимальный возраст</span><span class="source-age">10 минут</span></div></div></section>
+</main>
+<main id="serversPage" class="page">
+<div class="section-head" style="margin-top:10px"><div class="section-title">ВЫБОР СЕРВЕРА</div><button class="link" id="rescanBtn">Обновить ↻</button></div>
+<div class="chips" id="filters"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="fast">Быстрые</button><button class="chip" data-filter="reality">Reality</button><button class="chip" data-filter="tls">TLS</button></div>
+<div id="serverList" style="margin-top:14px"></div>
+</main>
+<main id="settingsPage" class="page">
+<div class="section-title" style="margin:10px 0 16px">НАСТРОЙКИ</div>
+<div class="source-box">
+<div class="setting"><span>Автоматический выбор сервера</span><button class="toggle on" data-toggle></button></div>
+<div class="setting"><span>Исключать источники старше 10 минут</span><button class="toggle on" data-toggle></button></div>
+<div class="setting"><span>Показывать уведомления</span><button class="toggle on" data-toggle></button></div>
+<div class="setting"><span>Протоколы</span><button class="link" id="protocolBtn">7 включено →</button></div>
+<div class="setting"><span>Источники конфигураций</span><button class="link" id="manageSources">Открыть →</button></div>
+</div>
+<p class="sub" style="margin-top:18px">HiddenTrail 1.0 · HTML-прототип. Список серверов на этом экране демонстрационный и не является рабочими VPN-узлами.</p>
+</main>
+</div>
+<nav class="bottom"><button class="nav active" data-page="homePage"><b>⌂</b>Главная</button><button class="nav" data-page="serversPage"><b>◎</b>Серверы</button><button class="nav" data-page="settingsPage"><b>⚙</b>Настройки</button></nav>
+<div class="modal-back" id="modal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">Настройки</h2><button class="icon-btn" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const demoServers=[
+{name:"Нидерланды",city:"Amsterdam",flag:"🇳🇱",protocol:"VLESS Reality",ping:24,type:"reality",tag:"Лучший выбор"},
+{name:"Германия",city:"Frankfurt",flag:"🇩🇪",protocol:"VLESS TLS",ping:31,type:"tls",tag:"Стабильный"},
+{name:"Финляндия",city:"Helsinki",flag:"🇫🇮",protocol:"Hysteria2",ping:38,type:"fast",tag:"Быстрый"},
+{name:"Польша",city:"Warsaw",flag:"🇵🇱",protocol:"Shadowsocks",ping:46,type:"fast",tag:""},
+{name:"Швеция",city:"Stockholm",flag:"🇸🇪",protocol:"Trojan",ping:58,type:"tls",tag:""}
+];
+let selected=0,connected=false,scanning=false;
+const $=id=>document.getElementById(id);
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id))}
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
+function drawServers(filter="all"){$("serverList").innerHTML=demoServers.filter(s=>filter==="all"||(filter==="fast"&&s.ping<50)||s.type===filter).map((s)=>{const i=demoServers.indexOf(s);return '<button class="server" data-server="'+i+'" style="width:100%;text-align:left"><div class="flag">'+s.flag+'</div><div class="server-info"><div class="server-name">'+s.name+(s.tag?'<span class="badge">'+s.tag.toUpperCase()+'</span>':'')+'</div><div class="server-meta">'+s.city+' · '+s.protocol+'</div></div><div class="ping">'+s.ping+' ms<small>'+(selected===i?'Выбран':'Пинг')+'</small></div></button>'}).join("");document.querySelectorAll("[data-server]").forEach(b=>b.addEventListener("click",()=>{selected=+b.dataset.server;const s=demoServers[selected];$("bestServer").querySelector(".flag").textContent=s.flag;$("bestServer").querySelector(".server-name").textContent=s.name;$("bestServer").querySelector(".server-meta").textContent=s.city+" · "+s.protocol;$("bestServer").querySelector(".ping").innerHTML=s.ping+" ms<small>Пинг</small>";drawServers(filter);showPage("homePage");toast("Выбран сервер: "+s.name)}))}
+drawServers();
+document.querySelectorAll("#filters .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll("#filters .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");drawServers(c.dataset.filter)}));
+function scan(){if(scanning)return;scanning=true;$("scanBtn").textContent="⟳  Поиск серверов…";$("statusTitle").textContent="Поиск…";$("statusSub").textContent="Получаем и анализируем источники конфигураций.";setTimeout(()=>{scanning=false;$("scanBtn").textContent="⌕  Найти лучшие серверы";$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent="Демонстрационный поиск завершён. Реальные источники подключим на следующем этапе.";selected=0;drawServers();toast("Демо: найдено 5 тестовых серверов")},1600)}
+$("scanBtn").addEventListener("click",scan);$("rescanBtn").addEventListener("click",scan);
+$("powerBtn").addEventListener("click",()=>{if(!connected){toast("В HTML-макете VPN не подключается. Это будет работать в APK.");return}connected=false;renderStatus()});
+function renderStatus(){$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent=connected?"Защищённое соединение активно.":"Выберите сервер или запустите автоматический поиск лучшего соединения.";$("statusDot").classList.toggle("on",connected);$("powerBtn").classList.toggle("connected",connected);$("powerText").textContent=connected?"CONNECTED":"CONNECT"}
+$("allServersBtn").addEventListener("click",()=>showPage("serversPage"));
+$("settingsBtn").addEventListener("click",()=>showPage("settingsPage"));
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("show")}
+$("closeModal").addEventListener("click",()=>$("modal").classList.remove("show"));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+const protocols=["VLESS Reality","VLESS TLS","Shadowsocks","Hysteria2","VMess","Trojan","TUIC"];
+function protocolModal(){openModal("Поддерживаемые протоколы",protocols.map(p=>'<div class="setting"><span>'+p+'</span><button class="toggle on" data-toggle></button></div>').join("")+'<p>В APK переключатели будут управлять реальными возможностями VPN-движка.</p>')}
+$("protocolBtn").addEventListener("click",protocolModal);
+function sourceModal(){openModal("Источники конфигураций",'<p>Добавляй собственные ссылки на списки конфигураций. В рабочей версии приложение будет обновлять их и отбрасывать данные старше 10 минут.</p><input class="field" placeholder="https://example.com/configs.txt"><button class="primary" id="addSource">Добавить источник</button><p>Приоритет: Top 100 → Проверенные (до 20) → Быстрые (до 20).</p>');$("addSource").addEventListener("click",()=>toast("Добавление источников подключим в следующем этапе"))}
+$("sourceSettings").addEventListener("click",sourceModal);$("manageSources").addEventListener("click",sourceModal);
+document.addEventListener("click",e=>{if(e.target.matches("[data-toggle]"))e.target.classList.toggle("on")});
+</script>
+</body></html>
