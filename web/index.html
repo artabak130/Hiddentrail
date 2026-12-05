@@ -22,15 +22,76 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .modal-back{position:fixed;inset:0;background:#000a;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal-back.show{display:flex}.modal{width:min(100%,520px);background:#101b15;border:1px solid var(--line);border-radius:25px 25px 0 0;padding:22px 18px calc(25px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.field{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#07100b;color:var(--white);outline:none;margin:8px 0}.setting{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.toggle{width:45px;height:26px;border-radius:20px;background:#34443b;padding:3px}.toggle:after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#dce9e1;transition:.2s}.toggle.on{background:var(--mint2)}.toggle.on:after{transform:translateX(19px);background:#052116}
 .toast{position:fixed;z-index:20;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1b3026;border:1px solid #35634d;border-radius:12px;padding:12px 16px;font-size:12px;transition:.25s;white-space:nowrap;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-height:850px){.app{padding-top:env(safe-area-inset-top)}.section{margin-top:30px}}
+
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{min-height:100dvh}
+.app{width:100%;max-width:560px;height:100dvh;min-height:0;margin:0 auto;padding:env(safe-area-inset-top) 14px calc(82px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+header{flex:0 0 auto;padding:9px 0 11px}
+.brand{font-size:29px;letter-spacing:-1.3px}
+.tag{font-size:9px;letter-spacing:1.5px}
+.icon-btn{width:38px;height:38px;border-radius:13px}
+.page{display:none;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.page.active{display:block}
+.hero{padding:14px 16px;margin-top:0;border-radius:20px}
+.eyebrow{font-size:9px}
+.statusline{gap:7px}
+.dot{width:7px;height:7px}
+.status{font-size:10px;letter-spacing:.7px}
+.status-title{font-size:23px;margin:7px 0 2px;letter-spacing:-.7px}
+.sub{font-size:11px;line-height:1.35;max-width:100%}
+.connect-wrap{padding:16px 0 13px}
+.power{width:clamp(132px,39vw,158px);height:clamp(132px,39vw,158px);gap:7px;position:relative;isolation:isolate;overflow:visible}
+.power svg{width:36px;height:36px}
+.power span{font-size:10px}
+.power:before,.power:after,.power .wave-ring{content:"";position:absolute;inset:-9px;border:2px solid #50e0b56b;border-radius:50%;opacity:0;pointer-events:none}
+.power:after{inset:-17px;border-color:#50e0b53b}
+.power .wave-ring{inset:-25px;border-color:#50e0b522}
+.power.connecting:before{opacity:1;animation:waveA 1.5s ease-out infinite}
+.power.connecting:after{opacity:1;animation:waveB 1.8s ease-out infinite}
+.power.connecting .wave-ring{opacity:1;animation:waveA 2.1s ease-out infinite}
+@keyframes waveA{0%{transform:scale(.72) rotate(0deg);opacity:.85}100%{transform:scale(1.25) rotate(360deg);opacity:0}}
+@keyframes waveB{0%{transform:scale(1.15) rotate(0deg);opacity:.7}100%{transform:scale(.72) rotate(-360deg);opacity:0}}
+.power.connecting svg{animation:powerPulse .8s ease-in-out infinite alternate}
+@keyframes powerPulse{to{transform:scale(1.13);filter:drop-shadow(0 0 10px var(--mint))}}
+.power.connected{box-shadow:0 0 0 9px #50e0b512,0 0 55px #37d6a544}
+.section{margin-top:16px}
+.section-head{margin-bottom:9px}
+.section-title{font-size:14px}
+.server{padding:10px;gap:9px;margin-bottom:7px;border-radius:14px}
+.flag{width:36px;height:36px;border-radius:11px;font-size:19px}
+.server-name{font-size:12px}
+.server-meta{font-size:10px;margin-top:3px}
+.ping{font-size:11px}
+.ping small{font-size:9px;margin-top:2px}
+.badge{font-size:8px;padding:3px 5px}
+.source-box{padding:10px 13px;border-radius:14px}
+.source-row{padding:6px 0}
+.source-name{font-size:11px}
+.source-age,.source-state{font-size:9px}
+.bottom{width:100%;max-width:560px;padding:7px 14px calc(8px + env(safe-area-inset-bottom));gap:5px}
+.nav{font-size:9px;padding:4px}
+.nav b{font-size:18px}
+.primary{padding:13px;font-size:13px}
+.modal{width:100%;max-width:560px}
+#hashField{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.app, .bottom{z-index:2}
+.hash-particle{position:absolute;color:#50e0b5;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 12px #50e0b577;animation:hashFloat 4.5s linear forwards;opacity:0}
+@keyframes hashFloat{0%{transform:translate3d(0,12px,0) scale(.7);opacity:0}12%{opacity:.42}85%{opacity:.25}100%{transform:translate3d(var(--drift),-115px,0) scale(1.35);opacity:0}}
+.burst-hash{position:fixed;z-index:8;pointer-events:none;color:var(--mint);font-size:16px;font-weight:900;text-shadow:0 0 12px #50e0b5;animation:burstOut .9s ease-out forwards}
+@keyframes burstOut{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.4) rotate(var(--rot));opacity:0}}
+@media(max-height:700px){.hero{padding:11px 14px}.connect-wrap{padding:10px 0}.power{width:120px;height:120px}.power svg{width:30px;height:30px}.section{margin-top:12px}}
+
 </style>
 </head>
 <body>
+<div id="hashField" aria-hidden="true"></div>
 <div class="app">
 <header><div><div class="brand">HiddenTrail</div><div class="tag">VPN · SMART SERVER SELECTION</div></div><button class="icon-btn" id="settingsBtn" aria-label="Настройки">⚙</button></header>
 <main id="homePage" class="page active">
-<section class="hero"><div class="statusline"><i class="dot" id="statusDot"></i><span class="status" id="statusLabel">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</span></div><div class="status-title" id="statusTitle">Отключено</div><div class="sub" id="statusSub">Выберите сервер или запустите автоматический поиск лучшего соединения.</div></section>
-<div class="connect-wrap"><button class="power" id="powerBtn"><svg viewBox="0 0 48 48"><path d="M24 5v19M12 12a19 19 0 1 0 24 0"/></svg><span id="powerText">CONNECT</span></button></div>
-<button class="primary" id="scanBtn">⌕ &nbsp; Найти лучшие серверы</button>
+<section class="hero"><div class="statusline"><i class="dot" id="statusDot"></i><span class="status" id="statusLabel">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</span></div><div class="status-title" id="statusTitle">Отключено</div><div class="sub" id="statusSub">Нажмите кнопку, чтобы начать подключение.</div></section>
+<div class="connect-wrap"><button class="power" id="powerBtn"><i class="wave-ring"></i><svg viewBox="0 0 48 48"><path d="M24 5v19M12 12a19 19 0 1 0 24 0"/></svg><span id="powerText">CONNECT</span></button></div>
+
 <section class="section"><div class="section-head"><div class="section-title">ЛУЧШИЙ СЕРВЕР</div><button class="link" id="allServersBtn">Все серверы →</button></div><div class="server" id="bestServer"><div class="flag">🇳🇱</div><div class="server-info"><div class="server-name">Нидерланды <span class="badge">РЕКОМЕНДУЕМ</span></div><div class="server-meta">Amsterdam · VLESS Reality</div></div><div class="ping">24 ms<small>Пинг</small></div></div></section>
 <section class="section"><div class="section-head"><div class="section-title">ИСТОЧНИКИ</div><button class="link" id="sourceSettings">Настроить</button></div><div class="source-box"><div class="source-row"><span class="source-name">Top 100</span><span class="source-state">ГОТОВ</span></div><div class="source-row"><span class="source-name">Проверенные</span><span class="source-age">До 20 конфигураций</span></div><div class="source-row"><span class="source-name">Быстрые</span><span class="source-age">До 20 конфигураций</span></div><div class="source-row"><span class="source-name">Максимальный возраст</span><span class="source-age">10 минут</span></div></div></section>
 </main>
@@ -70,10 +131,14 @@ document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>show
 function drawServers(filter="all"){$("serverList").innerHTML=demoServers.filter(s=>filter==="all"||(filter==="fast"&&s.ping<50)||s.type===filter).map((s)=>{const i=demoServers.indexOf(s);return '<button class="server" data-server="'+i+'" style="width:100%;text-align:left"><div class="flag">'+s.flag+'</div><div class="server-info"><div class="server-name">'+s.name+(s.tag?'<span class="badge">'+s.tag.toUpperCase()+'</span>':'')+'</div><div class="server-meta">'+s.city+' · '+s.protocol+'</div></div><div class="ping">'+s.ping+' ms<small>'+(selected===i?'Выбран':'Пинг')+'</small></div></button>'}).join("");document.querySelectorAll("[data-server]").forEach(b=>b.addEventListener("click",()=>{selected=+b.dataset.server;const s=demoServers[selected];$("bestServer").querySelector(".flag").textContent=s.flag;$("bestServer").querySelector(".server-name").textContent=s.name;$("bestServer").querySelector(".server-meta").textContent=s.city+" · "+s.protocol;$("bestServer").querySelector(".ping").innerHTML=s.ping+" ms<small>Пинг</small>";drawServers(filter);showPage("homePage");toast("Выбран сервер: "+s.name)}))}
 drawServers();
 document.querySelectorAll("#filters .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll("#filters .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");drawServers(c.dataset.filter)}));
-function scan(){if(scanning)return;scanning=true;$("scanBtn").textContent="⟳  Поиск серверов…";$("statusTitle").textContent="Поиск…";$("statusSub").textContent="Получаем и анализируем источники конфигураций.";setTimeout(()=>{scanning=false;$("scanBtn").textContent="⌕  Найти лучшие серверы";$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent="Демонстрационный поиск завершён. Реальные источники подключим на следующем этапе.";selected=0;drawServers();toast("Демо: найдено 5 тестовых серверов")},1600)}
-$("scanBtn").addEventListener("click",scan);$("rescanBtn").addEventListener("click",scan);
-$("powerBtn").addEventListener("click",()=>{if(!connected){toast("В HTML-макете VPN не подключается. Это будет работать в APK.");return}connected=false;renderStatus()});
-function renderStatus(){$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent=connected?"Защищённое соединение активно.":"Выберите сервер или запустите автоматический поиск лучшего соединения.";$("statusDot").classList.toggle("on",connected);$("powerBtn").classList.toggle("connected",connected);$("powerText").textContent=connected?"CONNECTED":"CONNECT"}
+function scan(){if(scanning)return;scanning=true;scanning=true;$("statusTitle").textContent="Поиск…";$("statusSub").textContent="Получаем и анализируем источники конфигураций.";setTimeout(()=>{scanning=false;$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent="Демонстрационное обновление списка завершено.";selected=0;drawServers();toast("Демо: список обновлён")},1600)}
+$("rescanBtn").addEventListener("click",scan);
+let connecting=false,hashTimer=null;
+function burst(){const btn=$("powerBtn"),r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<24;i++){const p=document.createElement("span");p.className="burst-hash";p.textContent="#";p.style.left=cx+"px";p.style.top=cy+"px";const a=Math.PI*2*i/24,d=65+Math.random()*95;p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px");p.style.setProperty("--rot",(Math.random()*220-110)+"deg");document.body.appendChild(p);setTimeout(()=>p.remove(),950)}}
+function startHashClouds(){if(hashTimer)return;const field=$("hashField");hashTimer=setInterval(()=>{if(!connected)return;const p=document.createElement("span");p.className="hash-particle";p.textContent="###";p.style.left=(5+Math.random()*85)+"%";p.style.top=(35+Math.random()*58)+"%";p.style.setProperty("--drift",(Math.random()*70-35)+"px");field.appendChild(p);setTimeout(()=>p.remove(),4600)},333)}
+function stopHashClouds(){if(hashTimer){clearInterval(hashTimer);hashTimer=null}}
+$("powerBtn").addEventListener("click",()=>{if(connecting)return;if(connected){connected=false;stopHashClouds();renderStatus();toast("Демонстрация отключена");return}connecting=true;$("powerBtn").classList.add("connecting");$("statusTitle").textContent="Подключение…";$("statusSub").textContent="Подбираем сервер и устанавливаем соединение";$("powerText").textContent="CONNECTING";setTimeout(()=>{connecting=false;$("powerBtn").classList.remove("connecting");connected=true;burst();renderStatus();startHashClouds();toast("Демо-подключение. Реальный VPN будет в APK")},2600)});
+function renderStatus(){$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent=connected?"Демо-режим: анимация активна. Реальный VPN-туннель появится в Android-приложении.":"Нажмите кнопку, чтобы начать подключение.";$("statusDot").classList.toggle("on",connected);$("powerBtn").classList.toggle("connected",connected);$("powerText").textContent=connected?"CONNECTED":"CONNECT"}
 $("allServersBtn").addEventListener("click",()=>showPage("serversPage"));
 $("settingsBtn").addEventListener("click",()=>showPage("settingsPage"));
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("show")}
