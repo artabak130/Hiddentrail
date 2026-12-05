@@ -1,0 +1,2 @@
+-keep class io.nekohasekai.** { *; }
+-keep class com.github.singbox_android.** { *; }
