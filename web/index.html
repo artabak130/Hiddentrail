@@ -44,15 +44,8 @@ header{flex:0 0 auto;padding:9px 0 11px}
 .power{width:clamp(132px,39vw,158px);height:clamp(132px,39vw,158px);gap:7px;position:relative;isolation:isolate;overflow:visible}
 .power svg{width:36px;height:36px}
 .power span{font-size:10px}
-.power:before,.power:after,.power .wave-ring{content:"";position:absolute;inset:-9px;border:2px solid #50e0b56b;border-radius:50%;opacity:0;pointer-events:none}
-.power:after{inset:-17px;border-color:#50e0b53b}
-.power .wave-ring{inset:-25px;border-color:#50e0b522}
-.power.connecting:before{opacity:1;animation:waveA 1.5s ease-out infinite}
-.power.connecting:after{opacity:1;animation:waveB 1.8s ease-out infinite}
-.power.connecting .wave-ring{opacity:1;animation:waveA 2.1s ease-out infinite}
-@keyframes waveA{0%{transform:scale(.72) rotate(0deg);opacity:.85}100%{transform:scale(1.25) rotate(360deg);opacity:0}}
-@keyframes waveB{0%{transform:scale(1.15) rotate(0deg);opacity:.7}100%{transform:scale(.72) rotate(-360deg);opacity:0}}
-.power.connecting svg{animation:powerPulse .8s ease-in-out infinite alternate}
+.power.connecting .wave-lines{filter:drop-shadow(0 0 7px #50e0b577)}
+.power.connecting>svg:not(.wave-lines){animation:powerPulse .8s ease-in-out infinite alternate}
 @keyframes powerPulse{to{transform:scale(1.13);filter:drop-shadow(0 0 10px var(--mint))}}
 .power.connected{box-shadow:0 0 0 9px #50e0b512,0 0 55px #37d6a544}
 .section{margin-top:16px}
