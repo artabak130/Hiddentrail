@@ -26,7 +26,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 28, 24, 24)
-            setBackgroundColor(background)
+            setBackgroundColor(this@MainActivity.background)
         }
         val brand = label("HiddenTrail", 30f, mint, true)
         root.addView(brand)
