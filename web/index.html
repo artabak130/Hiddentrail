@@ -3,170 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050907">
+<meta name="theme-color" content="#070b09">
 <title>HiddenTrail VPN</title>
 <style>
-:root{color-scheme:dark;--bg:#050907;--panel:#101d18;--panel2:#14251e;--line:#20372d;--mint:#50e0b5;--mint2:#27bd94;--muted:#91aaa0;--white:#f4faf7;--red:#ff6e79;--yellow:#f4c66b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12372a 0,transparent 48%),var(--bg);color:var(--white);font-family:Roboto,"Google Sans",Arial,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;border:0;cursor:pointer}.app{width:min(100%,520px);min-height:100vh;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 22px}.brand{font-size:35px;font-weight:850;letter-spacing:-1.8px;color:var(--mint)}.tag{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:1px}.icon-btn{width:42px;height:42px;border-radius:15px;background:#12221b;border:1px solid var(--line);display:grid;place-items:center;font-size:19px}
-.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--muted);font-weight:800}.hero{background:linear-gradient(145deg,#14271f,#0c1712);border:1px solid #1d382c;border-radius:25px;padding:20px;margin-top:5px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#38d9a51a;right:-80px;top:-95px;filter:blur(4px)}
-.statusline{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#72867c;box-shadow:0 0 0 5px #72867c20}.dot.on{background:var(--mint);box-shadow:0 0 0 5px #50e0b522}.status{font-size:13px;color:var(--muted);font-weight:700}.status-title{font-size:31px;font-weight:850;letter-spacing:-1px;margin:17px 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5;max-width:290px}.connect-wrap{display:flex;justify-content:center;padding:24px 0 20px}.power{width:174px;height:174px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d3b30,#0c1712 68%);border:1px solid #2a5140;box-shadow:0 0 0 9px #50e0b50a,0 0 45px #37d6a51a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.25s}.power:active{transform:scale(.96)}.power svg{width:43px;height:43px;stroke:var(--mint);stroke-width:2;fill:none}.power span{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--mint)}.power.connected{background:radial-gradient(circle at 50% 40%,#1e6048,#0c1712 70%);box-shadow:0 0 0 9px #50e0b512,0 0 55px #37d6a544}
-.primary{width:100%;padding:16px;border-radius:16px;background:linear-gradient(100deg,var(--mint),#35cfa5);color:#062016;font-weight:850;font-size:15px;box-shadow:0 9px 28px #2bd5a51c}.primary:active{transform:scale(.985)}.secondary{background:#14251e;border:1px solid var(--line);color:var(--mint);padding:12px 14px;border-radius:13px;font-weight:750}
-.section{margin-top:27px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-title{font-size:17px;font-weight:850;letter-spacing:.3px}.link{font-size:12px;color:var(--mint);background:none;font-weight:750;display:inline-flex;align-items:center;gap:4px}.inline-icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.server{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:9px}.flag{width:43px;height:43px;border-radius:13px;background:#1d3028;display:grid;place-items:center;font-size:11px;font-weight:850;letter-spacing:.5px;color:var(--mint)}.server-info{flex:1;min-width:0}.server-name{font-weight:800;font-size:14px}.server-meta{font-size:11px;color:var(--muted);margin-top:5px}.ping{font-size:12px;font-weight:800;color:var(--mint);text-align:right}.ping small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.badge{display:inline-flex;padding:4px 7px;border-radius:7px;background:#1a3b2e;color:var(--mint);font-size:9px;font-weight:800;margin-left:5px;vertical-align:1px}
-.chips{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:#0d1712;color:var(--muted);padding:9px 13px;font-size:11px;font-weight:750}.chip.active{background:#16382b;border-color:#327b5e;color:var(--mint)}
-.source-box{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.source-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.source-row+.source-row{border-top:1px solid #20352b}.source-name{font-size:13px;font-weight:750}.source-age{font-size:11px;color:var(--muted)}.source-state{font-size:10px;color:var(--mint);font-weight:800}
-.bottom{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#08100ceF;backdrop-filter:blur(20px);border-top:1px solid #1a2c23;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nav{background:none;color:#71877c;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;font-weight:750;padding:5px}.nav b{font-size:20px;font-weight:400}.nav.active{color:var(--mint)}
-.page{display:none}.page.active{display:block}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
-.modal-back{position:fixed;inset:0;background:#000a;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal-back.show{display:flex}.modal{width:min(100%,520px);background:#101b15;border:1px solid var(--line);border-radius:25px 25px 0 0;padding:22px 18px calc(25px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.field{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#07100b;color:var(--white);outline:none;margin:8px 0}.setting{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.toggle{width:45px;height:26px;border-radius:20px;background:#34443b;padding:3px}.toggle:after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#dce9e1;transition:.2s}.toggle.on{background:var(--mint2)}.toggle.on:after{transform:translateX(19px);background:#052116}
-.toast{position:fixed;z-index:20;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1b3026;border:1px solid #35634d;border-radius:12px;padding:12px 16px;font-size:12px;transition:.25s;white-space:nowrap;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-height:850px){.app{padding-top:env(safe-area-inset-top)}.section{margin-top:30px}}
-
-html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
-body{min-height:100dvh}
-.app{width:100%;max-width:560px;height:100dvh;min-height:0;margin:0 auto;padding:env(safe-area-inset-top) 14px calc(82px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
-header{flex:0 0 auto;padding:9px 0 11px}
-.brand{font-size:29px;letter-spacing:-1.3px}
-.tag{font-size:9px;letter-spacing:1.5px}
-.icon-btn{width:38px;height:38px;border-radius:13px}
-.page{display:none;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px;scrollbar-width:none}
-.page::-webkit-scrollbar{display:none}
-.page.active{display:block}
-.hero{padding:14px 16px;margin-top:0;border-radius:20px}
-.eyebrow{font-size:9px}
-.statusline{gap:7px}
-.dot{width:7px;height:7px}
-.status{font-size:10px;letter-spacing:.7px}
-.status-title{font-size:23px;margin:7px 0 2px;letter-spacing:-.7px}
-.sub{font-size:11px;line-height:1.35;max-width:100%}
-.connect-wrap{padding:16px 0 13px}
-.power{width:clamp(132px,39vw,158px);height:clamp(132px,39vw,158px);gap:7px;position:relative;isolation:isolate;overflow:visible}
-.power svg{width:36px;height:36px}
-.power span{font-size:10px}
-.power.connecting .wave-lines{filter:drop-shadow(0 0 7px #50e0b577)}
-.power.connecting>svg:not(.wave-lines){animation:powerPulse .8s ease-in-out infinite alternate}
-@keyframes powerPulse{to{transform:scale(1.13);filter:drop-shadow(0 0 10px var(--mint))}}
-.power.connected{box-shadow:0 0 0 9px #50e0b512,0 0 55px #37d6a544}
-.section{margin-top:16px}
-.section-head{margin-bottom:9px}
-.section-title{font-size:14px}
-.server{padding:10px;gap:9px;margin-bottom:7px;border-radius:14px}
-.flag{width:36px;height:36px;border-radius:11px;font-size:19px}
-.server-name{font-size:12px}
-.server-meta{font-size:10px;margin-top:3px}
-.ping{font-size:11px}
-.ping small{font-size:9px;margin-top:2px}
-.badge{font-size:8px;padding:3px 5px}
-.source-box{padding:10px 13px;border-radius:14px}
-.source-row{padding:6px 0}
-.source-name{font-size:11px}
-.source-age,.source-state{font-size:9px}
-.bottom{width:100%;max-width:560px;padding:7px 14px calc(8px + env(safe-area-inset-bottom));gap:5px}
-.nav{font-size:9px;padding:4px}
-.nav b{font-size:18px}
-.primary{padding:13px;font-size:13px}
-.modal{width:100%;max-width:560px}
-#hashField{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.app, .bottom{z-index:2}
-.hash-particle{position:absolute;color:#50e0b5;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 12px #50e0b577;animation:hashFloat 4.5s linear forwards;opacity:0}
-@keyframes hashFloat{0%{transform:translate3d(0,12px,0) scale(.7);opacity:0}12%{opacity:.42}85%{opacity:.25}100%{transform:translate3d(var(--drift),-115px,0) scale(1.35);opacity:0}}
-.burst-hash{position:fixed;z-index:8;pointer-events:none;color:var(--mint);font-size:16px;font-weight:900;text-shadow:0 0 12px #50e0b5;animation:burstOut .9s ease-out forwards}
-@keyframes burstOut{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.4) rotate(var(--rot));opacity:0}}
-@media(max-height:700px){.hero{padding:11px 14px}.connect-wrap{padding:10px 0}.power{width:120px;height:120px}.power svg{width:30px;height:30px}.section{margin-top:12px}}
-
-
-/* Horizontal animated wave lines */
-.power .wave-lines{position:absolute;inset:-34px;width:calc(100% + 68px);height:calc(100% + 68px);overflow:visible;pointer-events:none}
-.power .wave-lines path{fill:none;stroke:#50e0b5;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:13 10;opacity:0}
-.power.connecting .wave-lines path{opacity:.85}
-.power.connecting .wave-lines path:nth-child(1){animation:waveLeft 1.15s linear infinite}
-.power.connecting .wave-lines path:nth-child(2){animation:waveRight 1.55s linear infinite}
-.power.connecting .wave-lines path:nth-child(3){animation:waveLeft 1.9s linear infinite}
-@keyframes waveLeft{from{stroke-dashoffset:0;transform:translateX(9px)}to{stroke-dashoffset:46;transform:translateX(-9px)}}
-@keyframes waveRight{from{stroke-dashoffset:46;transform:translateX(-9px)}to{stroke-dashoffset:0;transform:translateX(9px)}}
-#hashField{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hash-particle{position:absolute;color:#50e0b5;font-weight:900;white-space:nowrap;letter-spacing:1px;text-shadow:0 0 15px #50e0b577;animation:hashFloat 5.2s linear forwards;opacity:0;line-height:1}
-.hash-particle.small{font-size:13px}
-.hash-particle.medium{font-size:21px}
-.hash-particle.large{font-size:31px}
-@keyframes hashFloat{0%{transform:translate3d(35px,8px,0) rotate(-5deg) scale(.8);opacity:0}10%{opacity:.52}78%{opacity:.3}100%{transform:translate3d(-170px,-145px,0) rotate(8deg) scale(1.12);opacity:0}}
-.burst-hash{position:fixed;z-index:8;pointer-events:none;color:var(--mint);font-size:18px;font-weight:900;text-shadow:0 0 14px #50e0b5;animation:burstOut .95s ease-out forwards}
-@keyframes burstOut{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.45) rotate(var(--rot));opacity:0}}
-
+:root{color-scheme:dark;--bg:#070b09;--panel:#101713;--panel2:#151e19;--line:#26342c;--green:#48d69a;--green2:#2dbb7e;--muted:#87968d;--white:#eef5f0;--red:#ff626d;--yellow:#f0c45f}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}button,input,select{font:inherit}button{color:inherit;border:0;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}
+.app{height:100dvh;width:100%;max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:0;overflow:hidden}
+header{height:54px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.8px;color:var(--white)}.version{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin-top:3px}
+.eye-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#121b16;border:1px solid var(--line);color:#c3d0c8}.eye-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ip-area{display:flex;justify-content:flex-end;align-items:center;min-height:35px;margin-top:1px;font:600 13px ui-monospace,monospace;letter-spacing:1px;color:#a8b7ae}
+.ip-value{display:inline-flex;overflow:hidden;max-width:100%;gap:0}.ip-char{display:inline-block;min-width:8px;text-align:center;animation:ipReveal .28s ease both}@keyframes ipReveal{from{opacity:0;transform:translateX(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.main{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:8px}.main::-webkit-scrollbar{display:none}
+.globe-wrap{height:64px;display:flex;align-items:center;justify-content:center;margin:5px 0 2px}.globe{width:38px;height:38px;stroke:#59645e;fill:none;stroke-width:1.5;opacity:.8}.globe.reveal{animation:globeIn 1.1s ease both}@keyframes globeIn{0%{opacity:0;transform:scale(.3) rotate(-35deg);filter:blur(5px)}100%{opacity:.8;transform:none;filter:none}}
+.mode-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 18px}.wifi-icon{width:18px;height:18px;stroke:#a8b8ae;fill:none;stroke-width:1.8}.mode-label{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#d4dfd8}
+.mode-switch{height:52px;display:flex;align-items:center;justify-content:center;gap:7px;position:relative;padding:4px 8px;border-radius:16px;background:#101813;border:1px solid #25332b;width:100%;max-width:330px;margin:auto}
+.mode-option{height:42px;flex:1;display:flex;align-items:center;justify-content:center;position:relative;background:transparent;color:#829187;border-radius:11px;font-size:12px;font-weight:750;z-index:1;transition:color .25s}
+.mode-option.active{color:var(--green)}
+.stack-icon{width:27px;height:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.stack-icon i{height:3px;background:currentColor;border-radius:8px;display:block;transition:width .25s,height .25s}
+.stack-icon i:nth-child(1){width:25px}.stack-icon i:nth-child(2){width:18px}.stack-icon i:nth-child(3){width:11px}
+.mode-option.active .stack-icon i{height:4px}
+.mode-option:first-child .stack-icon i{width:25px}.mode-option:last-child .stack-icon i:nth-child(1){width:25px}.mode-option:last-child .stack-icon i:nth-child(2){width:18px}.mode-option:last-child .stack-icon i:nth-child(3){width:11px}
+.mode-indicator{position:absolute;top:4px;left:8px;width:calc(50% - 11px);height:42px;border:1px solid #286747;background:#173526;border-radius:11px;transition:transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:none}.mode-indicator.right{transform:translateX(calc(100% + 6px))}
+.plus-btn{width:42px;height:42px;flex:none;border-radius:50%;background:#151e19;border:1px solid #3a4b40;color:var(--green);display:grid;place-items:center;margin-left:4px}.plus-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.connect-zone{display:flex;flex-direction:column;align-items:center;padding:24px 0 18px;position:relative}
+.connect-btn{width:154px;height:154px;border-radius:50%;background:radial-gradient(circle at 42% 34%,#67e9aa,#36c987 58%,#209b68);box-shadow:0 12px 40px #2bc9822b,inset 0 2px 3px #ffffff50;display:flex;align-items:center;justify-content:center;position:relative;color:#052315;transition:transform .2s,filter .2s}
+.connect-btn:active{transform:scale(.96)}.connect-btn .start{font-size:18px;font-weight:900;letter-spacing:2px}.connect-btn.connected{background:radial-gradient(circle at 42% 34%,#8df3bd,#36c987 58%,#209b68)}
+.connect-btn.connecting{filter:saturate(.7);animation:btnPulse .8s ease-in-out infinite alternate}@keyframes btnPulse{to{box-shadow:0 0 0 9px #42d89114,0 0 0 18px #42d8910a,0 12px 45px #2bc98244}}
+.connect-ring{position:absolute;inset:-9px;border-radius:50%;border:2px solid #50dfa9;opacity:0;pointer-events:none}.connect-btn.connecting .connect-ring{opacity:1;animation:ringPulse 1.2s ease-out infinite}@keyframes ringPulse{0%{transform:scale(.88);opacity:.85}100%{transform:scale(1.14);opacity:0}}
+.edge-loader{position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;border-top-color:#e4fff0;border-right-color:#e4fff0;opacity:0;transform:rotate(-30deg);pointer-events:none}
+.connect-btn.connecting .edge-loader{opacity:1;animation:edgeSpin 1s linear infinite}
+@keyframes edgeSpin{to{transform:rotate(330deg)}}
+.connect-hint{margin-top:17px;font-size:13px;color:#a6b5ab;font-weight:600}
+.server-card{width:100%;background:#101813;border:1px solid #27372d;border-radius:17px;padding:14px 14px 13px;margin-top:5px}
+.server-top{display:flex;align-items:center;gap:10px}.bolt{width:34px;height:34px;border-radius:11px;background:#1a3024;display:grid;place-items:center;color:var(--green);flex:none}.bolt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.server-info{min-width:0;flex:1}.server-title{font-size:13px;font-weight:800}.server-detail{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ping{font:800 12px ui-monospace,monospace;color:var(--muted);white-space:nowrap}.ping.green{color:var(--green)}.ping.yellow{color:var(--yellow)}.ping.red{color:var(--red)}
+.server-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:11px;border-top:1px solid #26342c}
+.server-bottom .auto{font-size:11px;color:#a7b5ac}.server-bottom .country{font-size:11px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:13px}
+.control-btn{height:43px;border-radius:13px;background:#121b16;border:1px solid #29382f;color:#b9c8bf;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:750}
+.control-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.control-btn:disabled{opacity:.3}
+.section-label{font-size:10px;letter-spacing:1.2px;color:#829188;font-weight:800;margin:20px 0 9px}
+.source-list{display:flex;flex-direction:column;gap:7px}.source-item{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#101813;border:1px solid #26342c;border-radius:13px}.source-mark{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #4bd89b66}.source-copy{flex:1;min-width:0}.source-copy strong{display:block;font-size:11px}.source-copy small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.source-check{font-size:9px;color:var(--green);font-weight:800}
+.modal-back{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal-back.show{display:flex}.modal{width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:#101813;border:1px solid #2b3c31;border-radius:24px 24px 0 0;padding:19px 18px calc(22px + env(safe-area-inset-bottom));animation:modalUp .25s ease both}@keyframes modalUp{from{transform:translateY(25px);opacity:.6}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.modal-title{font-size:18px;font-weight:850}.close-btn{width:34px;height:34px;border-radius:50%;background:#1b2820;color:#c5d2ca;font-size:20px}
+.modal-desc{font-size:12px;line-height:1.5;color:var(--muted);margin:7px 0 13px}.source-choice{display:flex;align-items:center;gap:10px;padding:12px 10px;border:1px solid #29382f;border-radius:12px;margin:7px 0;background:#0c130f}.source-choice input{accent-color:var(--green);width:16px;height:16px}.source-choice span{font-size:12px;flex:1}.source-choice small{font-size:10px;color:var(--muted)}
+.divider{height:1px;background:#2a382f;margin:18px 0}
+.field-label{display:block;font-size:11px;color:#b7c5bc;font-weight:700;margin:11px 0 6px}
+.field{width:100%;height:43px;padding:0 12px;border-radius:11px;background:#080e0a;border:1px solid #2a3a30;color:var(--white);outline:none;font-size:12px}.field:focus{border-color:#3e9b6b}.field::placeholder{color:#65736a}
+.file-row{display:flex;gap:8px;align-items:center}.file-btn{flex:1;height:42px;border-radius:11px;background:#17231b;border:1px solid #314236;color:#c8d4cc;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.action{width:100%;height:45px;border-radius:12px;background:var(--green);color:#062115;font-size:12px;font-weight:900;margin-top:12px}
+.subscriptions-note{font-size:10px;color:#819087;line-height:1.5;margin-top:9px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26342c;font-size:12px}.settings-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.switch{width:40px;height:23px;border-radius:20px;background:#34443a;padding:3px;flex:none}.switch:after{content:"";display:block;width:17px;height:17px;border-radius:50%;background:#e5eee8;transition:.2s}.switch.on{background:#269c69}.switch.on:after{transform:translateX(17px);background:#062115}
+.toast{position:fixed;z-index:30;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#1b2b21;border:1px solid #385440;border-radius:12px;padding:11px 15px;font-size:11px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-height:700px){.connect-zone{padding:12px 0}.connect-btn{width:124px;height:124px}.connect-hint{margin-top:11px}.globe-wrap{height:43px}.mode-row{margin-bottom:10px}.server-card{padding:11px}.section-label{margin-top:13px}}
 </style>
 </head>
 <body>
-<div id="hashField" aria-hidden="true"></div>
 <div class="app">
-<header><div><div class="brand">HiddenTrail</div><div class="tag">VPN · SMART SERVER SELECTION</div></div><button class="icon-btn" id="settingsBtn" aria-label="Настройки"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.72.6l-.05.07h-3.4l-.05-.08a1.7 1.7 0 0 0-1.72-.59l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.7 15l-.09-.04v-3.4l.09-.04a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.72-.6l.05-.07h3.4l.05.08a1.7 1.7 0 0 0 1.72.59l.08-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.3 12l.09.04v3.4z" transform="translate(-2 -2)"/></svg></button></header>
-<main id="homePage" class="page active">
-<section class="hero"><div class="statusline"><i class="dot" id="statusDot"></i><span class="status" id="statusLabel">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</span></div><div class="status-title" id="statusTitle">Отключено</div><div class="sub" id="statusSub">Нажмите кнопку, чтобы начать подключение.</div></section>
-<div class="connect-wrap"><button class="power" id="powerBtn"><svg class="wave-lines" viewBox="0 0 220 220" aria-hidden="true"><path d="M5 82 C45 32 75 132 112 82 S180 32 215 82"/><path d="M5 110 C45 60 75 160 112 110 S180 60 215 110"/><path d="M5 138 C45 88 75 188 112 138 S180 88 215 138"/></svg><svg viewBox="0 0 48 48"><path d="M24 5v19M12 12a19 19 0 1 0 24 0"/></svg><span id="powerText">CONNECT</span></button></div>
-
-<section class="section"><div class="section-head"><div class="section-title">ЛУЧШИЙ СЕРВЕР</div><button class="link" id="allServersBtn">Все серверы <svg class="inline-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><div class="server" id="bestServer"><div class="flag"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="server-info"><div class="server-name">Сервер не выбран</div><div class="server-meta">Загружаем конфигурации из GitHub</div></div><div class="ping">—<small>Пинг в APK</small></div></div></section>
-<section class="section"><div class="section-head"><div class="section-title">ИСТОЧНИКИ</div><button class="link" id="sourceSettings">Настроить</button></div><div class="source-box" id="sourceBox"><div class="source-row"><span class="source-name">Top 100</span><span class="source-state">ГОТОВ</span></div><div class="source-row"><span class="source-name">Проверенные</span><span class="source-age">До 20 конфигураций</span></div><div class="source-row"><span class="source-name">Быстрые</span><span class="source-age">До 20 конфигураций</span></div><div class="source-row"><span class="source-name">Максимальный возраст</span><span class="source-age">10 минут</span></div></div></section>
-</main>
-<main id="serversPage" class="page">
-<div class="section-head" style="margin-top:10px"><div class="section-title">ВЫБОР СЕРВЕРА</div><button class="link" id="rescanBtn">Обновить <svg class="inline-icon" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></button></div>
-<div class="chips" id="filters"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="fast">Быстрые</button><button class="chip" data-filter="reality">Reality</button><button class="chip" data-filter="tls">TLS</button></div>
-<div id="serverList" style="margin-top:14px"></div>
-</main>
-<main id="settingsPage" class="page">
-<div class="section-title" style="margin:10px 0 16px">НАСТРОЙКИ</div>
-<div class="source-box">
-<div class="setting"><span>Автоматический выбор сервера</span><button class="toggle on" data-toggle></button></div>
-<div class="setting"><span>Исключать источники старше 10 минут</span><button class="toggle on" data-toggle></button></div>
-<div class="setting"><span>Показывать уведомления</span><button class="toggle on" data-toggle></button></div>
-<div class="setting"><span>Протоколы</span><button class="link" id="protocolBtn">7 включено <svg class="inline-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-<div class="setting"><span>Источники конфигураций</span><button class="link" id="manageSources">Открыть <svg class="inline-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+<header>
+<div><div class="brand">HiddenTrail</div><div class="version">VPN SERVICE · VERSION 1.0</div></div>
+<button class="eye-btn" id="eyeBtn" aria-label="Показать IP"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</header>
+<div class="ip-area"><span class="ip-value" id="ipValue">/₽(_]_+#)_</span></div>
+<main class="main">
+<div class="globe-wrap"><svg class="globe" id="globeIcon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5 7 10 7 15s-2 10-7 15c-5-5-7-10-7-15s2-10 7-15Z"/><path d="M8 12h24M8 28h24"/></svg></div>
+<div class="mode-row"><svg class="wifi-icon" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0m-11 3.5a5.5 5.5 0 0 1 8 0M12 19h.01"/></svg><span class="mode-label">BLACKLIST</span></div>
+<div class="mode-switch">
+<div class="mode-indicator" id="modeIndicator"></div>
+<button class="mode-option active" data-mode="blacklist"><span class="stack-icon"><i></i><i></i><i></i></span></button>
+<button class="mode-option" data-mode="whitelist"><span class="stack-icon"><i></i><i></i><i></i></span></button>
 </div>
-<p class="sub" style="margin-top:18px">HiddenTrail 1.0 · HTML-прототип. Список серверов на этом экране демонстрационный и не является рабочими VPN-узлами.</p>
+<div class="connect-zone">
+<button class="connect-btn" id="connectBtn"><span class="connect-ring"></span><span class="edge-loader"></span><span class="start" id="startText">СТАРТ</span></button>
+<div class="connect-hint" id="connectHint">Нажмите для подключения</div>
+</div>
+<div class="server-card">
+<div class="server-top">
+<div class="bolt"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg></div>
+<div class="server-info"><div class="server-title" id="serverTitle">Автовыбор сервера</div><div class="server-detail" id="serverDetail">Быстрейший: проверка узлов…</div></div>
+<div class="ping" id="serverPing">— ms</div>
+</div>
+<div class="server-bottom"><span class="auto">Автовыбор сервера</span><span class="country" id="serverCountry">—</span></div>
+</div>
+<div class="controls">
+<button class="control-btn" id="refreshBtn"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg>Обновить</button>
+<button class="control-btn" id="switchBtn" disabled><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><path d="m15 4 3 3-3 3"/></svg>Сменить</button>
+<button class="control-btn" id="settingsBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-1.7 2.8-.1-.1a1.7 1.7 0 0 0-1.7.6l-.1.1h-3.3l-.1-.1a1.7 1.7 0 0 0-1.7-.6l-.1.1-1.7-2.8.1-.1a1.7 1.7 0 0 0 .3-1.8l-.1-.1v-3.3l.1-.1a1.7 1.7 0 0 0-.3-1.8l-.1-.1 1.7-2.8.1.1a1.7 1.7 0 0 0 1.7-.6l.1-.1h3.3l.1.1a1.7 1.7 0 0 0 1.7.6l.1-.1 1.7 2.8-.1.1a1.7 1.7 0 0 0-.3 1.8l.1.1v3.3z"/></svg>Настройки</button>
+</div>
+<div class="section-label">ИСТОЧНИКИ СЕРВЕРОВ</div>
+<div class="source-list" id="sourceList">
+<div class="source-item"><i class="source-mark"></i><div class="source-copy"><strong>imnocrew / vpn-configs</strong><small>Top 100 · VLESS</small></div><span class="source-check">GITHUB</span></div>
+<div class="source-item"><i class="source-mark"></i><div class="source-copy"><strong>morpheusadam / v2ray-config</strong><small>Mini · несколько протоколов</small></div><span class="source-check">GITHUB</span></div>
+<div class="source-item"><i class="source-mark"></i><div class="source-copy"><strong>V2RayRoot / V2RayConfig</strong><small>VLESS configs</small></div><span class="source-check">GITHUB</span></div>
+</div>
 </main>
 </div>
-<nav class="bottom"><button class="nav active" data-page="homePage"><b><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></b>Главная</button><button class="nav" data-page="serversPage"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></b>Серверы</button><button class="nav" data-page="settingsPage"><b><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="m19.4 15 .1.1 1.2 2.1-2.1 2.1-2.2-1.2-.1.1a7 7 0 0 1-2.3 1l-.1 2.4h-3l-.1-2.4a7 7 0 0 1-2.3-1l-.1-.1-2.2 1.2-2.1-2.1 1.2-2.1-.1-.1a7 7 0 0 1-1-2.3L2 12.6v-3l2.4-.1a7 7 0 0 1 1-2.3l.1-.1-1.2-2.2 2.1-2.1 2.2 1.2.1-.1a7 7 0 0 1 2.3-1L11.1.5h3l.1 2.4a7 7 0 0 1 2.3 1l.1.1 2.2-1.2 2.1 2.1-1.2 2.2.1.1a7 7 0 0 1 1 2.3l2.4.1v3l-2.4.1a7 7 0 0 1-1 2.3z" transform="translate(0 1) scale(.9)"/></svg></b>Настройки</button></nav>
-<div class="modal-back" id="modal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">Настройки</h2><button class="icon-btn" id="closeModal" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="modalBody"></div></div></div>
+<div class="modal-back" id="modal"><section class="modal"><div class="modal-head"><div class="modal-title" id="modalTitle">Настройки</div><button class="close-btn" id="closeModal" aria-label="Закрыть">×</button></div><div id="modalBody"></div></section></div>
 <div class="toast" id="toast"></div>
 <script>
-let demoServers=[];
-let selected=0,connected=false,scanning=false;
 const $=id=>document.getElementById(id);
-function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id))}
-document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
-function drawServers(filter="all"){$("serverList").innerHTML=demoServers.filter(s=>filter==="all"||(filter==="fast"&&s.ping!==null&&s.ping<50)||s.type===filter).map((s)=>{const i=demoServers.indexOf(s);return '<button class="server" data-server="'+i+'" style="width:100%;text-align:left"><div class="flag"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="server-info"><div class="server-name">'+s.name+(s.tag?'<span class="badge">'+s.tag.toUpperCase()+'</span>':'')+'</div><div class="server-meta">'+s.city+' · '+s.protocol+'</div></div><div class="ping">'+(s.ping===null?'—':s.ping+' ms')+'<small>'+(s.ping===null?'Пинг в APK':selected===i?'Выбран':'Пинг')+'</small></div></button>'}).join("");document.querySelectorAll("[data-server]").forEach(b=>b.addEventListener("click",()=>{selected=+b.dataset.server;const s=demoServers[selected];$("bestServer").querySelector(".server-name").textContent=s.name;$("bestServer").querySelector(".server-meta").textContent=s.city+(s.port?":"+s.port:"")+" · "+s.protocol;$("bestServer").querySelector(".ping").innerHTML=(s.ping===null?"—":s.ping+" ms")+"<small>Пинг в APK</small>";drawServers(filter);showPage("homePage");toast("Выбран сервер: "+s.name)}))}
-drawServers();
-
-const githubFeeds=[
-{label:"imnocrew / vpn-configs · Top 100",repo:"imnocrew/vpn-configs",path:"top100-vless.txt",url:"https://raw.githubusercontent.com/imnocrew/vpn-configs/master/top100-vless.txt"},
-{label:"morpheusadam / v2ray-config · Mini",repo:"morpheusadam/v2ray-config",path:"subs/bundles/mini.txt",url:"https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt"},
-{label:"V2RayRoot / V2RayConfig · VLESS",repo:"V2RayRoot/V2RayConfig",path:"Config/vless.txt",url:"https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt"}
+const feeds=[
+{label:"imnocrew / vpn-configs",detail:"Top 100 · VLESS",url:"https://raw.githubusercontent.com/imnocrew/vpn-configs/master/top100-vless.txt"},
+{label:"morpheusadam / v2ray-config",detail:"Mini · VLESS / VMess / Trojan / SS / Hysteria2 / TUIC",url:"https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt"},
+{label:"V2RayRoot / V2RayConfig",detail:"VLESS configs",url:"https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt"}
 ];
-let liveServers=[],feedStatus=[];
-function decodeFeed(raw){let t=raw.trim();if(!t)return[];if(!/^(vless|vmess|trojan|ss|ssr|hysteria2|tuic):\/\//mi.test(t)){try{t=new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,"")),c=>c.charCodeAt(0)))}catch(e){return[]}}return t.split(/\r?\n/).map(x=>x.trim()).filter(x=>/^(vless|vmess|trojan|ss|ssr|hysteria2|tuic):\/\//i.test(x))}
-function parseConfig(line){try{const u=new URL(line),proto=u.protocol.slice(0,-1).toUpperCase(),host=u.hostname,port=u.port||"—";let label="";try{label=decodeURIComponent((u.hash||"").slice(1))}catch(e){}label=label.replace(/[\[\]]/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}]/gu,"").trim().slice(0,32);return{name:label||"Узел "+host.slice(0,18),city:host,flag:"",protocol:proto,ping:null,type:u.searchParams.get("security")==="reality"?"reality":u.searchParams.get("security")==="tls"?"tls":"fast",tag:"GitHub",host,port,raw:line}}catch(e){return null}}
-async function loadGitHubServers(){const box=$("serverList");box.innerHTML='<div class="empty">Загружаем свежие конфигурации из GitHub…</div>';const all=[],statuses=[];for(const feed of githubFeeds){try{const response=await fetch(feed.url,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const metaResponse=await fetch("https://api.github.com/repos/"+feed.repo+"/commits?path="+encodeURIComponent(feed.path)+"&per_page=1",{cache:"no-store"});if(!metaResponse.ok)throw new Error("Не удалось узнать дату обновления");const commits=await metaResponse.json();const updated=commits[0]?.commit?.committer?.date;if(!updated||Date.now()-new Date(updated).getTime()>10*60*1000){statuses.push(feed.label+": старше 10 минут");continue}const lines=decodeFeed(await response.text());for(const line of lines){const item=parseConfig(line);if(item&&!all.some(x=>x.host===item.host&&x.port===item.port))all.push(item)}statuses.push(feed.label+": "+lines.length+" записей")}catch(e){statuses.push(feed.label+": недоступен")}}liveServers=all.slice(0,100);feedStatus=statuses;$("sourceBox").innerHTML=statuses.map(x=>'<div class="source-row"><span class="source-name">'+x.split(":")[0]+'</span><span class="source-state">'+(x.includes("записей")?"ГОТОВ":x.split(":").slice(1).join(":").trim().toUpperCase())+'</span></div>').join("");if(liveServers.length){demoServers.splice(0,demoServers.length,...liveServers.map((s,i)=>({...s,ping:null,tag:i===0?"GitHub":"Источник"})));selected=0;drawServers();$("bestServer").querySelector(".flag").innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';$("bestServer").querySelector(".server-name").textContent=liveServers[0].name;$("bestServer").querySelector(".server-meta").textContent=liveServers[0].host+":"+liveServers[0].port+" · "+liveServers[0].protocol;$("bestServer").querySelector(".ping").innerHTML="—<small>Пинг в APK</small>"}else{$("serverList").innerHTML='<div class="empty">Нет свежих конфигураций. Источники старше 10 минут отбрасываются.</div>'} }
-
-loadGitHubServers();
-document.querySelectorAll("#filters .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll("#filters .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");drawServers(c.dataset.filter)}));
-function scan(){if(scanning)return;scanning=true;$("statusTitle").textContent="Поиск…";$("statusSub").textContent="Получаем конфигурации из GitHub и проверяем свежесть.";setTimeout(()=>{scanning=false;loadGitHubServers();$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent="Демонстрационное обновление списка завершено.";selected=0;drawServers();toast("Проверка GitHub-источников завершена")},1600)}
-$("rescanBtn").addEventListener("click",scan);
-let connecting=false,hashTimer=null;
-function burst(){const btn=$("powerBtn"),r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<30;i++){const p=document.createElement("span");p.className="burst-hash";p.textContent=i%3===0?"###":"##";p.style.left=cx+"px";p.style.top=cy+"px";const a=Math.PI*2*i/24,d=65+Math.random()*95;p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px");p.style.setProperty("--rot",(Math.random()*220-110)+"deg");document.body.appendChild(p);setTimeout(()=>p.remove(),950)}}
-function startHashClouds(){if(hashTimer)return;const field=$("hashField");hashTimer=setInterval(()=>{if(!connected)return;const p=document.createElement("span");p.className="hash-particle "+(["small","medium","large"][Math.floor(Math.random()*3)]);p.textContent="#".repeat(3+Math.floor(Math.random()*6));p.style.left=(8+Math.random()*105)+"%";p.style.top=(32+Math.random()*62)+"%";field.appendChild(p);setTimeout(()=>p.remove(),5300)},333)}
-function stopHashClouds(){if(hashTimer){clearInterval(hashTimer);hashTimer=null}}
-$("powerBtn").addEventListener("click",()=>{if(connecting)return;if(connected){connected=false;stopHashClouds();renderStatus();toast("Демонстрация отключена");return}connecting=true;$("powerBtn").classList.add("connecting");$("statusTitle").textContent="Подключение…";$("statusSub").textContent="Подбираем сервер и устанавливаем соединение";$("powerText").textContent="CONNECTING";setTimeout(()=>{connecting=false;$("powerBtn").classList.remove("connecting");connected=true;burst();renderStatus();startHashClouds();toast("Демо-подключение. Реальный VPN будет в APK")},2600)});
-function renderStatus(){$("statusTitle").textContent=connected?"Подключено":"Отключено";$("statusSub").textContent=connected?"Демо-режим: анимация активна. Реальный VPN-туннель появится в Android-приложении.":"Нажмите кнопку, чтобы начать подключение.";$("statusDot").classList.toggle("on",connected);$("powerBtn").classList.toggle("connected",connected);$("powerText").textContent=connected?"CONNECTED":"CONNECT"}
-$("allServersBtn").addEventListener("click",()=>showPage("serversPage"));
-$("settingsBtn").addEventListener("click",()=>showPage("settingsPage"));
-function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("show")}
-$("closeModal").addEventListener("click",()=>$("modal").classList.remove("show"));
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
-const protocols=["VLESS Reality","VLESS TLS","Shadowsocks","Hysteria2","VMess","Trojan","TUIC"];
-function protocolModal(){openModal("Поддерживаемые протоколы",protocols.map(p=>'<div class="setting"><span>'+p+'</span><button class="toggle on" data-toggle></button></div>').join("")+'<p>В APK переключатели будут управлять реальными возможностями VPN-движка.</p>')}
-$("protocolBtn").addEventListener("click",protocolModal);
-function sourceModal(){openModal("Источники конфигураций",'<p>Добавляй собственные ссылки на списки конфигураций. В рабочей версии приложение будет обновлять их и отбрасывать данные старше 10 минут.</p><input class="field" placeholder="https://example.com/configs.txt"><button class="primary" id="addSource">Добавить источник</button><p>Приоритет: Top 100 → Проверенные (до 20) → Быстрые (до 20).</p>');$("addSource").addEventListener("click",()=>toast("Добавление источников подключим в следующем этапе"))}
-$("sourceSettings").addEventListener("click",sourceModal);$("manageSources").addEventListener("click",sourceModal);
-document.addEventListener("click",e=>{if(e.target.matches("[data-toggle]"))e.target.classList.toggle("on")});
+let configs=[],activeMode="blacklist",connected=false,connecting=false,ipVisible=false,refreshing=false,customSources=[],selected=0,hashTimer=null;
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function openModal(title,content){$("modalTitle").textContent=title;$("modalBody").innerHTML=content;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+$("closeModal").addEventListener("click",closeModal);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+function revealIp(show){ipVisible=show;const text=show?"192.168.1.24":"/₽(_]_+#)_";const target=$("ipValue");target.innerHTML="";const chars=[...text];chars.forEach((c,i)=>{const span=document.createElement("span");span.className="ip-char";span.textContent=c;span.style.animationDelay=(show?i*.16:(chars.length-i)*.12)+"s";target.appendChild(span)})}
+$("eyeBtn").addEventListener("click",()=>{revealIp(!ipVisible);toast(ipVisible?"IP показан в макете":"IP скрыт")});
+setTimeout(()=>$("globeIcon").classList.add("reveal"),220);
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{activeMode=b.dataset.mode;$("modeIndicator").classList.toggle("right",activeMode==="whitelist");document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));$("mode-label");document.querySelector(".mode-label").textContent=activeMode.toUpperCase();toast(activeMode==="blacklist"?"Выбран Blacklist":"Выбран Whitelist")}));
+function decodeList(raw){let t=raw.trim();if(!t)return[];if(!/^(vless|vmess|trojan|ss|ssr|hysteria2|hy2|tuic|wireguard):\/\//mi.test(t)){try{t=new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,"")),c=>c.charCodeAt(0)))}catch(e){}}return t.split(/\r?\n/).map(x=>x.trim()).filter(x=>/^(vless|vmess|trojan|ss|ssr|hysteria2|hy2|tuic|wireguard):\/\//i.test(x))}
+function parseConfig(raw){try{const u=new URL(raw),host=u.hostname,port=u.port||"—",protocol=u.protocol.slice(0,-1).toUpperCase();let name="";try{name=decodeURIComponent(u.hash.slice(1))}catch(e){}name=name.replace(/[\u{1F300}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}]/gu,"").trim();return{raw,host,port,protocol,name:name||host,region:"",ping:null}}catch(e){return null}}
+function pingClass(value){return value<500?"green":value<1000?"yellow":"red"}
+function renderServer(){if(!configs.length){$("serverTitle").textContent="Автовыбор сервера";$("serverDetail").textContent="Добавь источники или обнови список";$("serverPing").textContent="— ms";$("serverPing").className="ping";$("serverCountry").textContent="—";return}const s=configs[selected%configs.length];$("serverTitle").textContent="Автовыбор сервера";$("serverDetail").textContent="Быстрейший: "+(s.name||s.host)+" · "+s.protocol;$("serverCountry").textContent=s.host;$("serverPing").textContent=s.ping==null?"— ms":s.ping+" ms";$("serverPing").className="ping"+(s.ping==null?"":" "+pingClass(s.ping))}
+function renderSources(){const all=[...feeds.map(x=>({...x,own:false})),...customSources.map(x=>({...x,own:true}))];$("sourceList").innerHTML=all.map((f,i)=>'<div class="source-item"><i class="source-mark"></i><div class="source-copy"><strong>'+escapeHtml(f.label)+'</strong><small>'+escapeHtml(f.detail||"Пользовательский источник")+'</small></div><span class="source-check">'+(f.own?"МОЙ":"GITHUB")+'</span></div>').join("")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadSources(){if(refreshing)return;refreshing=true;$("refreshBtn").disabled=true;$("refreshBtn").textContent="Загрузка…";const collected=[];for(const f of [...feeds,...customSources]){try{const r=await fetch(f.url,{cache:"no-store"});if(!r.ok)continue;const text=await r.text();for(const line of decodeList(text)){const c=parseConfig(line);if(c&&!collected.some(x=>x.raw===c.raw))collected.push(c)}}catch(e){}}configs=collected.slice(0,200);selected=0;renderServer();$("refreshBtn").disabled=false;$("refreshBtn").innerHTML='<svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg>Обновить';refreshing=false;toast(configs.length?"Загружено конфигураций: "+configs.length:"Не удалось загрузить конфигурации")}
+$("refreshBtn").addEventListener("click",loadSources);
+$("switchBtn").addEventListener("click",()=>{if(!connected||!configs.length)return;selected=(selected+1)%configs.length;renderServer();toast("Сервер изменён")});
+$("connectBtn").addEventListener("click",()=>{if(connecting)return;if(connected){connected=false;$("connectBtn").classList.remove("connected");$("startText").textContent="СТАРТ";$("connectHint").textContent="Нажмите для подключения";$("switchBtn").disabled=true;toast("Макет отключён");return}connecting=true;$("connectBtn").classList.add("connecting");$("startText").textContent="…";$("connectHint").textContent="Подключение";setTimeout(()=>{connecting=false;connected=true;$("connectBtn").classList.remove("connecting");$("connectBtn").classList.add("connected");$("startText").textContent="СТОП";$("connectHint").textContent="Соединение активно";$("switchBtn").disabled=false;toast("Демонстрация подключения. VPN работает только в APK")},2600)});
+function openSources(){openModal("Серверы и источники",'<div class="modal-desc">Выбери, какие источники использовать. Три встроенных репозитория уже добавлены. Старые записи не отбрасываются по таймеру.</div>'+feeds.map((f,i)=>'<label class="source-choice"><input type="checkbox" checked data-feed="'+i+'"><span>'+escapeHtml(f.label)+'<br><small>'+escapeHtml(f.detail)+'</small></span><small>GitHub</small></label>').join("")+'<div class="divider"></div><div class="modal-title" style="font-size:14px">Добавить подписку</div><label class="field-label">Название</label><input class="field" id="subName" placeholder="Название (необязательно)"><label class="field-label">Ссылка</label><input class="field" id="subUrl" placeholder="https://"><div class="modal-desc">Ссылки на серверы (vless://, hy2://, wireguard:// и другие) и конфиги WireGuard / AmneziaWG попадут в «Мои туннели».</div><div class="file-row"><label class="file-btn" for="configFile">Из файла (.conf)</label><input id="configFile" type="file" accept=".conf,.txt,.json" hidden></div><div id="fileName" class="subscriptions-note">Файл не выбран</div><button class="action" id="addSubscription">Добавить и включить</button><div class="divider"></div><div class="modal-title" style="font-size:14px">Мои туннели</div><div id="myTunnels" class="subscriptions-note">'+(customSources.length?customSources.map(x=>escapeHtml(x.label)).join("<br>"):"Пока нет пользовательских подписок.")+'</div>');
+$("configFile").addEventListener("change",e=>{$("fileName").textContent=e.target.files[0]?.name||"Файл не выбран"});
+$("addSubscription").addEventListener("click",async()=>{const name=$("subName").value.trim(),url=$("subUrl").value.trim(),file=$("configFile").files[0];if(url){if(!/^https?:\/\//i.test(url)){toast("Для подписки нужна ссылка https://");return}customSources.push({label:name||"Моя подписка",detail:url,url});renderSources();loadSources();toast("Подписка добавлена");closeModal()}else if(file){const txt=await file.text();const lines=decodeList(txt);const parsed=lines.map(parseConfig).filter(Boolean);configs.push(...parsed);renderServer();toast("Импортировано туннелей: "+parsed.length);closeModal()}else toast("Добавь ссылку или выбери файл")})}
+$("plusBtn").addEventListener("click",openSources);
+function openSettings(){openModal("Настройки",'<div class="settings-row"><div>Сторонние подписки<small>Показывать устройство как клиент Happ</small></div><button class="switch on" data-switch></button></div><div class="settings-row"><div>Подмена User-Agent<small>Использовать профиль Happ</small></div><button class="switch on" data-switch></button></div><div class="divider"></div><div class="modal-title" style="font-size:14px">HWID · сведения устройства</div><label class="field-label">Название телефона</label><input class="field" value="Samsung Galaxy A73 5G"><label class="field-label">Модель</label><input class="field" value="SM-A736B"><label class="field-label">Операционная система</label><input class="field" value="Android 16"><label class="field-label">ID устройства</label><input class="field" value="hidden-trail-client"><div class="subscriptions-note">Это демонстрационные поля интерфейса. В APK передача HWID и User-Agent должна быть явно настроена и согласована с форматом подписки.</div>')}
+$("settingsBtn").addEventListener("click",openSettings);
+document.addEventListener("click",e=>{if(e.target.matches("[data-switch]"))e.target.classList.toggle("on")});
+renderSources();renderServer();
 </script>
 </body></html>
