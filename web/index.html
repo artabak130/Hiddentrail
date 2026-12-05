@@ -32,7 +32,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .connect-btn:active{transform:scale(.96)}.connect-btn .start{font-size:18px;font-weight:900;letter-spacing:2px}.connect-btn.connected{background:radial-gradient(circle at 42% 34%,#8df3bd,#36c987 58%,#209b68)}
 .connect-btn.connecting{filter:saturate(.7);animation:btnPulse .8s ease-in-out infinite alternate}@keyframes btnPulse{to{box-shadow:0 0 0 9px #42d89114,0 0 0 18px #42d8910a,0 12px 45px #2bc98244}}
 .orbit-lines{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}.orbit-lines circle{fill:none;stroke:#6be6ad;stroke-dasharray:34 20;opacity:0}.orbit-lines .orbit-near{stroke-width:2.4}.orbit-lines .orbit-far{stroke-width:1.1;stroke:#a0f2c8}.connect-btn.connecting .orbit-near{opacity:1;animation:orbitCW 2.1s linear infinite}.connect-btn.connecting .orbit-far{opacity:.9;animation:orbitCCW 2.8s linear infinite}@keyframes orbitCW{to{stroke-dashoffset:-216;transform:rotate(360deg);transform-origin:90px 90px}}@keyframes orbitCCW{to{stroke-dashoffset:216;transform:rotate(-360deg);transform-origin:90px 90px}}
-.edge-loader{position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;border-top-color:#e4fff0;border-right-color:#e4fff0;opacity:0;transform:rotate(-30deg);pointer-events:none}
+.edge-loader{position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;border-top-color:#e4fff0;border-right-color:#e4fff0;opacity:0;transform:rotate(-30deg);pointer-events:none}
 .connect-btn.connecting .edge-loader{opacity:1;animation:edgeSpin 1s linear infinite}
 @keyframes edgeSpin{to{transform:rotate(330deg)}}
 .connect-hint{margin-top:17px;font-size:13px;color:#a6b5ab;font-weight:600}
@@ -77,7 +77,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 <button class="mode-option" data-mode="whitelist"><span class="stack-icon"><i></i><i></i><i></i></span></button>
 </div><button class="plus-btn" id="plusBtn" aria-label="Добавить источник"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div class="connect-zone">
-<button class="connect-btn" id="connectBtn"><svg class="orbit-lines" viewBox="0 0 180 180" aria-hidden="true"><circle class="orbit-near" cx="90" cy="90" r="78"/><circle class="orbit-far" cx="90" cy="90" r="81"/></svg><span class="edge-loader"></span><span class="start" id="startText">СТАРТ</span></button>
+<button class="connect-btn" id="connectBtn"><svg class="orbit-lines" viewBox="0 0 180 180" aria-hidden="true"><circle class="orbit-near" cx="90" cy="90" r="78"/><circle class="orbit-far" cx="90" cy="90" r="80"/></svg><span class="edge-loader"></span><span class="start" id="startText">СТАРТ</span></button>
 <div class="connect-hint" id="connectHint">Нажмите для подключения</div>
 </div>
 <div class="server-card">
@@ -110,12 +110,12 @@ const feeds=[
 {label:"morpheusadam / v2ray-config",detail:"Mini · VLESS / VMess / Trojan / SS / Hysteria2 / TUIC",url:"https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt"},
 {label:"V2RayRoot / V2RayConfig",detail:"VLESS configs",url:"https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt"}
 ];
-let configs=[],activeMode="blacklist",connected=false,connecting=false,ipVisible=false,refreshing=false,customSources=[],selected=0,hashTimer=null,enabledFeeds=[true,true,true];
+let configs=[],activeMode="blacklist",connected=false,connecting=false,ipVisible=false,refreshing=false,customSources=[],importedTunnels=[],selected=0,hashTimer=null,enabledFeeds=[true,true,true];
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
 function openModal(title,content){$("modalTitle").textContent=title;$("modalBody").innerHTML=content;$("modal").classList.add("show")}
 function closeModal(){$("modal").classList.remove("show")}
 $("closeModal").addEventListener("click",closeModal);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
-function revealIp(show){ipVisible=show;const text=show?"192":"/₽(_]_+#)_";const target=$("ipValue");target.innerHTML="";const chars=[...text];chars.forEach((c,i)=>{const span=document.createElement("span");span.className="ip-char";span.textContent=c;span.style.animationDelay=(show?i*1.7:(chars.length-i-1)*1.7)+"s";target.appendChild(span)})}
+function revealIp(show){ipVisible=show;const text=show?String(Math.floor(100+Math.random()*900)):"/₽(_]_+#)_";const target=$("ipValue");target.innerHTML="";const chars=[...text];chars.forEach((c,i)=>{const span=document.createElement("span");span.className="ip-char";span.textContent=c;span.style.animationDuration=(show?"1.35":"0.6")+"s";span.style.animationDelay=(show?i*1.7:(chars.length-i-1)*.46)+"s";target.appendChild(span)})}
 $("eyeBtn").addEventListener("click",()=>{revealIp(!ipVisible);toast(ipVisible?"IP показан в макете":"IP скрыт")});
 setTimeout(()=>$("globeIcon").classList.add("reveal"),220);
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{activeMode=b.dataset.mode;$("modeIndicator").classList.toggle("right",activeMode==="whitelist");document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));$("mode-label");document.querySelector(".mode-label").textContent=activeMode.toUpperCase();toast(activeMode==="blacklist"?"Выбран Blacklist":"Выбран Whitelist")}));
