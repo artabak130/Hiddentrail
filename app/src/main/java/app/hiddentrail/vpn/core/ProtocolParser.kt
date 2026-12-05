@@ -23,6 +23,7 @@ object ProtocolParser {
     fun parseLine(input: String): ParsedSource? {
         val raw = input.trim().substringBefore("#").trim()
         if (raw.isEmpty()) return null
+
         val scheme = raw.substringBefore("://", "").lowercase()
         val protocol = when (scheme) {
             "vless" -> ProxyProtocol.VLESS
@@ -33,20 +34,21 @@ object ProtocolParser {
             "tuic" -> ProxyProtocol.TUIC
             else -> return null
         }
+
         if (protocol == ProxyProtocol.VMESS) {
             val encoded = raw.substringAfter("://", "").substringBefore("#")
             val decoded = runCatching {
                 String(Base64.getDecoder().decode(encoded))
             }.getOrNull() ?: return null
-            val host = Regex(""add"\\s*:\\s*"([^"]+)"").find(decoded)?.groupValues?.get(1)
-            val port = Regex(""port"\\s*:\\s*"?(\\d+)").find(decoded)?.groupValues?.get(1)?.toIntOrNull()
+            val host = Regex("\\\"add\\\"\\s*:\\s*\\\"([^\\\"]+)\\\"")
+                .find(decoded)?.groupValues?.get(1)
+            val port = Regex("\\\"port\\\"\\s*:\\s*\\\"?(\\d+)")
+                .find(decoded)?.groupValues?.get(1)?.toIntOrNull()
             return ParsedSource(protocol, raw, host, port)
         }
+
         val uri = runCatching { URI(raw) }.getOrNull() ?: return null
-        val host = uri.host ?: runCatching {
-            URI(raw.replaceFirst("://", "://user@")).host
-        }.getOrNull()
-        return ParsedSource(protocol, raw, host, uri.port.takeIf { it > 0 })
+        return ParsedSource(protocol, raw, uri.host, uri.port.takeIf { it > 0 })
     }
 
     fun supportedProtocols(): List<String> = listOf(
