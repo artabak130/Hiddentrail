@@ -1,0 +1,27 @@
+name: Build Codex plugin ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'codex-plugin-source/**'
+      - '.github/workflows/build-plugin-zip.yml'
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package complete plugin source
+        run: |
+          zip -qr plugin.zip codex-plugin-source
+          unzip -t plugin.zip
+      - name: Commit archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugin.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Build plugin.zip"
+            git push
+          fi
